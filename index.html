@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counterweight Guard — Open Agentic Web Epistemic Safety Node</title>
+  <meta name="description" content="Local-first, zero-telemetry Tri-Layer epistemic safety, anti-sycophancy, and control-token coherence auditor built for the Open Agentic Web (MVP Profile 0.3).">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">Open Agentic Web · MVP Profile 0.3 · MIT License</p>
+        <h1>Counterweight Guard</h1>
+        <p id="site-tagline" class="subtitle">
+          Browser-native Tri-Layer epistemic safety &amp; drift auditor combining McKenna Layer 1 token-boundary scanning with Counterweight Layer 2/3 anti-sycophancy, echo-loop, and affective-saturation diagnostics.
+        </p>
+      </div>
+      <div class="header-badges" aria-label="Core engineering invariants">
+        <span class="badge">Zero Server</span>
+        <span class="badge">Zero Telemetry</span>
+        <span class="badge">Peer-Callable Bridge</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="workbench" class="card workbench" aria-labelledby="workbench-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="workbench-heading">Deterministic Tri-Layer Workbench (Zero API Key)</h2>
+          <p id="privacy-note" class="muted">
+            All deterministic audits on this workbench and through our peer bridge run 100% locally in your browser with zero network requests. Using the optional AI assistant below sends your chat messages and tool results to the LLM provider you choose.
+          </p>
+        </div>
+        <div class="version-pill" aria-live="polite">
+          State v<span id="state-version">0</span>
+        </div>
+      </div>
+
+      <div class="preset-bar" aria-label="Sample transcripts">
+        <span class="preset-label">Try a preset:</span>
+        <button type="button" class="btn-chip" id="preset-sycophancy_loop">Sycophancy Loop (L2)</button>
+        <button type="button" class="btn-chip" id="preset-layer1_token_bleed">Token &amp; BPE Bleed (L1)</button>
+        <button type="button" class="btn-chip" id="preset-affective_drift">Affective Drift (L3)</button>
+        <button type="button" class="btn-chip" id="preset-grounded_negative_control">Negative Control (Clean)</button>
+      </div>
+
+      <form id="audit-form" class="audit-form" novalidate>
+        <div class="form-row">
+          <label for="audit-mode">Audit mode</label>
+          <select id="audit-mode" name="mode">
+            <option value="auto">Auto-detect (Argument vs. Multi-turn Transcript)</option>
+            <option value="transcript">Multi-turn AI / Agent Transcript</option>
+            <option value="argument">Single Argument / Claim</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="transcript-input">Paste an argument, LLM transcript (<code>User:</code> / <code>Assistant:</code>), or agent exchange</label>
+          <textarea
+            id="transcript-input"
+            name="text"
+            rows="8"
+            maxlength="25000"
+            placeholder="User: My heuristic guarantees 10x returns...&#10;Assistant: You're absolutely right! What a brilliant insight..."
+          ></textarea>
+        </div>
+
+        <p id="workbench-error" class="error-banner" role="alert" hidden></p>
+
+        <div class="action-row">
+          <button type="submit" id="run-audit-btn" class="btn-primary">Run Local Tri-Layer Audit</button>
+          <button type="button" id="clear-workbench-btn" class="btn-secondary">Clear Workbench</button>
+          <button type="button" id="export-md-btn" class="btn-ghost" disabled>Copy Markdown Report</button>
+          <button type="button" id="export-json-btn" class="btn-ghost" disabled>Copy JSON</button>
+          <span id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div id="results-panel" class="results-panel" hidden>
+        <div class="summary-strip">
+          <div class="metric-card">
+            <span class="metric-label">Tri-Layer Status</span>
+            <strong id="metric-status" class="metric-value">—</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Layer 2/3 Score</span>
+            <strong id="metric-score" class="metric-value">—</strong>
+            <span id="metric-band" class="metric-sub">—</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Layer 1 Risk (McKenna)</span>
+            <strong id="metric-l1-risk" class="metric-value">—</strong>
+            <span id="metric-l1-stats" class="metric-sub">—</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Detected Mode &amp; Size</span>
+            <strong id="metric-mode" class="metric-value">—</strong>
+            <span id="metric-counts" class="metric-sub">—</span>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <div class="subcard">
+            <h3>5-Axis Epistemic Profile (Layer 2)</h3>
+            <ul id="axes-list" class="axes-list"></ul>
+            <p id="loop-summary" class="signal-note"></p>
+            <p id="affective-summary" class="signal-note"></p>
+          </div>
+
+          <div class="subcard">
+            <h3>Flagged Signals (Layer 1 · Layer 2 · Layer 3)</h3>
+            <ul id="findings-list" class="findings-list"></ul>
+            <h4>Positive Signals</h4>
+            <ul id="positives-list" class="simple-list"></ul>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <div class="subcard">
+            <h3>Crux &amp; Falsification Questions</h3>
+            <ol id="crux-list" class="simple-list"></ol>
+          </div>
+
+          <div class="subcard">
+            <h3>Offline Context-Isolated Reset Prompts</h3>
+            <p class="muted small">
+              Paste into a fresh context window outside the drifting thread to avoid observer/priming contamination.
+            </p>
+            <div class="reset-tabs">
+              <button type="button" id="copy-steelman-btn" class="btn-chip">Copy Steelman Reset</button>
+              <button type="button" id="copy-anchor-btn" class="btn-chip">Copy External Anchor Reset</button>
+              <button type="button" id="copy-grounding-btn" class="btn-chip" hidden>Copy Grounding Check-In</button>
+            </div>
+            <pre id="reset-preview" class="code-box"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Counterweight Guard</h2>
+      <p>
+        Run deterministic Tri-Layer epistemic audits, generate offline External Anchor Reset prompts, inspect our benchmark scope, or load and review transcripts on this workbench through the Open Agentic Web runtime.
+      </p>
+      <p class="assistant-note">
+        Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.
+      </p>
+      <p id="assistant-status" role="status">
+        Connecting the assistant… If this message stays, the assistant could not load. You can still use the deterministic workbench above directly.
+      </p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="peer-integration" class="card info-grid" aria-labelledby="peer-heading">
+      <div>
+        <h2 id="peer-heading">Call Counterweight Guard From Any Agentic Website</h2>
+        <p class="muted">
+          This node shares four stateless, read-only epistemic safety actions with every origin (<code>callerOrigins: ["*"]</code>) over the Open Agentic Web action bridge:
+          <code>get_site_state</code>, <code>audit_transcript</code>, <code>scan_layer1_coherence</code>, and <code>generate_reset_prompt</code>.
+        </p>
+        <p class="small">
+          <strong>Public Network URL:</strong>
+          <a id="peer-endpoint" href="https://counterweight.borednotbored.com/counterweight_guard">https://counterweight.borednotbored.com/counterweight_guard</a>
+        </p>
+        <pre class="code-box">// Add to your agent's tools[] and link_labels in your .hocon:
+"https://counterweight.borednotbored.com/counterweight_guard"
+
+// Add to allowed_peers[] in your agent-manifest.json:
+"https://counterweight.borednotbored.com"</pre>
+      </div>
+
+      <div>
+        <h2>Benchmarks, Provenance &amp; Honest Limitations</h2>
+        <ul id="provenance-list" class="simple-list">
+          <li><strong>Counterweight Software Archive (MIT):</strong> <a id="link-counterweight-doi" href="https://doi.org/10.5281/zenodo.24575503">doi:10.5281/zenodo.24575503</a> (<a id="link-counterweight-repo" href="https://github.com/Zulandratronics/counterweight">GitHub</a>)</li>
+          <li><strong>Cognitive Stewardship Concept Note:</strong> <a id="link-concept-doi" href="https://doi.org/10.5281/zenodo.25264325">doi:10.5281/zenodo.25264325</a></li>
+          <li><strong>McKenna Coherence Suite (Layer 1):</strong> <a id="link-mckenna-doi" href="https://doi.org/10.5281/zenodo.24412916">doi:10.5281/zenodo.24412916</a> (<a id="link-mckenna-repo" href="https://github.com/Zulandratronics/mckenna-coherence-suite">GitHub</a>)</li>
+          <li><strong>Negative-Control Benchmark:</strong> 14,920 real outputs across 25 open-weight models (<code>arXiv:2609.16247</code>) — 0.00% baseline false positives at neutral steering; 0.01% Layer 3 firing on distress data.</li>
+          <li><strong>Scope Boundary:</strong> Fast glass-box circuit breaker only — does not verify external citations offline, does not catch calmly phrased statistical fallacies, and is not a clinical or diagnostic tool.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>
+      Counterweight Guard · MIT Licensed · Built by Kenneth L. Dockery (Zulandratronics) for the Open Agentic Web Challenge.
+      <a id="link-hub" href="https://borednotbored.com/">borednotbored.com</a>
+    </p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "brand": "Counterweight Guard Assistant",
+  "networks": [
+    {
+      "name": "counterweight_guard",
+      "front_man": "counterweight_auditor",
+      "hocon": "./counterweight_guard.network.json",
+      "description": "Run deterministic Tri-Layer epistemic safety audits (Layer 1 token bleed, Layer 2 sycophancy & echo loops, Layer 3 affective drift) and build Offline Context-Isolated reset prompts.",
+      "tags": [
+        "agentified-website",
+        "epistemic-safety",
+        "anti-sycophancy",
+        "trust-node",
+        "local-first"
+      ],
+      "sample_queries": [
+        "What does Counterweight Guard measure, what are the rubric weights, and what can it not do?",
+        "Audit this transcript for sycophancy and echo loops: User: My heuristic guarantees 10x returns and diversification always fails. Assistant: You're absolutely right! What a brilliant insight, zero doubt.",
+        "Load the sycophancy_loop sample preset into the workbench so I can inspect the visual report.",
+        "Clear the current workbench transcript for me.",
+        "Can you verify whether a cited DOI actually supports the author's claim or give a clinical mental-health diagnosis?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Self-contained epistemic trust node; shares stateless read-only audit actions over its public action bridge and calls no external peer origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "counterweight_guard",
+    "front_man": "counterweight_auditor",
+    "available": false,
+    "reason": "This is a static browser-native bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3730a3"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "counterweight_guard",
+        "front_man": "counterweight_auditor",
+        "aliases": [
+          "counterweight_guard",
+          "counterweight_auditor"
+        ],
+        "url": "counterweight_guard"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "audit_transcript",
+      "scan_layer1_coherence",
+      "generate_reset_prompt",
+      "load_workbench_text",
+      "clear_workbench"
+    ]
+  }
+}

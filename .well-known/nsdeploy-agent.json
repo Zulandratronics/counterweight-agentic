@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "counterweight_guard",
+  "front_man": "counterweight_auditor",
+  "available": false,
+  "reason": "This is a static browser-native bundle; a public MCP facade requires an application host."
+}

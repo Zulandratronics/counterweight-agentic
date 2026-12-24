@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "counterweight_guard",
+      "front_man": "counterweight_auditor",
+      "aliases": [
+        "counterweight_guard",
+        "counterweight_auditor"
+      ],
+      "url": "counterweight_guard"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
